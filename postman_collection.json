@@ -1,0 +1,74 @@
+{
+  "info": {
+    "name": "Peer Tutoring Exchange API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "tutorToken", "value": "" },
+    { "key": "learnerToken", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth - Register Tutor",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"asha@example.test\",\n  \"password\": \"secret123\",\n  \"fullName\": \"Asha Rao\",\n  \"role\": \"TUTOR\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Auth - Register Learner",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"rohan@example.test\",\n  \"password\": \"secret123\",\n  \"fullName\": \"Rohan\",\n  \"role\": \"LEARNER\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Profiles - Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{tutorToken}}" }
+        ],
+        "url": "{{baseUrl}}/api/profiles",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Asha Rao\",\n  \"email\": \"asha@example.test\",\n  \"bio\": \"Teaches Java to beginners\",\n  \"subjectTags\": [\"java\"]\n}"
+        }
+      }
+    },
+    {
+      "name": "Listings - Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{tutorToken}}" }
+        ],
+        "url": "{{baseUrl}}/api/listings",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Java collections practice\",\n  \"description\": \"Beginner exercises on lists and maps\",\n  \"topicTags\": [\"collections\"],\n  \"ownerId\": 1\n}"
+        }
+      }
+    },
+    {
+      "name": "Profiles - Discover Java Tutors",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/profiles/discover?subject=java&openOnly=true"
+      }
+    }
+  ]
+}
